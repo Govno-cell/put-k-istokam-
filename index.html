@@ -385,8 +385,7 @@
         <div class="title" data-i18n="audioName">Прогулка у памятника</div>
       </div>
     </div>
-    <!-- ЗАМЕНИ src на свой файл, когда запишешь аудио -->
-    <audio id="audioPlayer" src="audio/nevsky-ru.mp3" preload="none"></audio>
+      <audio id="audioPlayer" src="nevsky-ru.mp3" preload="none"></audio>
   </article>
 
   <!-- Карта -->
@@ -503,6 +502,22 @@ function setLang(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
   localStorage.setItem('lang', lang);
+
+  // Переключаем аудио под выбранный язык
+  const audio = document.getElementById('audioPlayer');
+  const icon = document.getElementById('playIcon');
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+    const audioMap = {
+      ru: 'nevsky-ru.mp3',
+      en: 'nevsky-en.mp3',
+      zh: 'nevsky-zh.mp3'
+    };
+    audio.src = audioMap[lang] || 'nevsky-ru.mp3';
+    audio.load();
+    if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  }
 }
 
 document.querySelectorAll('.lang-switch button').forEach(btn => {
@@ -517,13 +532,21 @@ function toggleAudio() {
   const audio = document.getElementById('audioPlayer');
   const icon = document.getElementById('playIcon');
   if (audio.paused) {
-    audio.play().catch(() => alert('Аудиофайл ещё не добавлен.'));
-    icon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+    audio.play().then(() => {
+      icon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+    }).catch(() => {
+      alert('Аудио не загрузилось. Проверь, что файл лежит рядом с index.html и называется правильно.');
+    });
   } else {
     audio.pause();
     icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
   }
 }
+
+// Когда аудио закончилось — возвращаем иконку Play
+document.getElementById('audioPlayer').addEventListener('ended', () => {
+  document.getElementById('playIcon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+});
 document.getElementById('audioPlayer').addEventListener('ended', () => {
   document.getElementById('playIcon').innerHTML = '<path d="M8 5v14l11-7z"/>';
 });
