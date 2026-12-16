@@ -243,27 +243,35 @@
     color: var(--blue-deep);
   }
 
-  /* ============ КАРТА (заглушка) ============ */
-  .map-placeholder {
-    background: repeating-linear-gradient(45deg, #eef2f8, #eef2f8 12px, #e6ecf6 12px, #e6ecf6 24px);
+    /* ============ КАРТА ============ */
+  .map-wrap {
+    width: 100%;
+    height: 380px;
     border-radius: 12px;
-    padding: 40px 20px;
-    text-align: center;
-    color: var(--text-soft);
-    border: 2px dashed rgba(20,42,74,.15);
+    overflow: hidden;
+    border: 1px solid rgba(20,42,74,.12);
+    position: relative;
   }
 
-  .map-placeholder .soon {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--blue-deep);
-    font-weight: 700;
-    font-size: 12px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* Закрываем служебный уголок Яндекса плашкой проекта, если он мешает */
+  .map-wrap::after {
+    content: "Путь к истокам · НовГУ";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: rgba(20,42,74,.85);
+    color: #fff;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-top-left-radius: 6px;
+    pointer-events: none;
   }
 
   /* ============ КНОПКИ ДЕЙСТВИЙ ============ */
@@ -388,15 +396,14 @@
       <audio id="audioPlayer" src="nevsky-ru.mp3" preload="none"></audio>
   </article>
 
-  <!-- Карта -->
+    <!-- Карта -->
   <article class="card">
     <h2>
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       <span data-i18n="mapTitle">Что рядом</span>
     </h2>
-    <div class="map-placeholder">
-      <div class="soon" data-i18n="mapSoon">Скоро</div>
-      <p data-i18n="mapText">Здесь появится интерактивная карта с другими памятниками проекта «Путь к истокам».</p>
+    <div class="map-wrap">
+      <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Af11ab2ac242e797f508ba435e2abd0907a860149a0f128105b7cab9e0abeb507&amp;source=constructor" width="100%" height="380" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>
     </div>
   </article>
 
